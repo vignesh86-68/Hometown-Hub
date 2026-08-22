@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="hh-mark-gradient" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#358f65" />
+      <stop offset="1" stop-color="#1f5c41" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="11" fill="url(#hh-mark-gradient)" />
+  <path d="M20 8.5c-5.05 0-8.75 3.77-8.75 8.36 0 6.1 8.75 14.9 8.75 14.9s8.75-8.8 8.75-14.9c0-4.59-3.7-8.36-8.75-8.36Z" fill="white" />
+  <path d="M20 12.8 14.7 17.4v6.3h3.1v-3.9h4.4v3.9h3.1v-6.3L20 12.8Z" fill="#1f5c41" />
+  <circle cx="29.5" cy="10.5" r="2.6" fill="#e08e2b" />
+</svg>
