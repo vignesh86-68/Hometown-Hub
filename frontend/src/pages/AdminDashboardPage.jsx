@@ -6,6 +6,7 @@ import {
   listAllUsers,
   setUserActiveStatus,
 } from '../api/admin';
+import Avatar from '../components/Avatar';
 
 export default function AdminDashboardPage() {
   const [tab, setTab] = useState('communities');
@@ -100,7 +101,7 @@ export default function AdminDashboardPage() {
             </p>
           ) : (
             pendingCommunities.map((c) => (
-              <div key={c._id} className="rounded-2xl border border-neutral-200 bg-white p-4">
+              <div key={c._id} className="rounded-2xl border border-neutral-200 bg-white p-4 transition-shadow hover:shadow-sm">
                 <div className="flex items-start justify-between gap-4">
                   <div>
                     <p className="font-medium text-neutral-900">{c.name}</p>
@@ -115,14 +116,14 @@ export default function AdminDashboardPage() {
                     <button
                       onClick={() => handleApproval(c._id, 'approved')}
                       disabled={busyId === c._id}
-                      className="flex items-center gap-1 rounded-lg bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-700 hover:bg-brand-100"
+                      className="flex items-center gap-1 rounded-lg bg-brand-50 px-3 py-1.5 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-100"
                     >
                       <Check size={14} /> Approve
                     </button>
                     <button
                       onClick={() => handleApproval(c._id, 'rejected')}
                       disabled={busyId === c._id}
-                      className="flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 hover:bg-red-100"
+                      className="flex items-center gap-1 rounded-lg bg-red-50 px-3 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-100"
                     >
                       <X size={14} /> Reject
                     </button>
@@ -146,7 +147,12 @@ export default function AdminDashboardPage() {
             <tbody>
               {users.map((u) => (
                 <tr key={u._id} className="border-b border-neutral-50 last:border-b-0">
-                  <td className="px-4 py-2.5 text-neutral-800">{u.name}</td>
+                  <td className="px-4 py-2.5 text-neutral-800">
+                    <span className="flex items-center gap-2.5">
+                      <Avatar name={u.name} size="xs" />
+                      {u.name}
+                    </span>
+                  </td>
                   <td className="px-4 py-2.5 text-neutral-500">{u.email}</td>
                   <td className="px-4 py-2.5">
                     <span
@@ -161,7 +167,7 @@ export default function AdminDashboardPage() {
                     <button
                       onClick={() => handleUserStatus(u._id, !u.isActive)}
                       disabled={busyId === u._id}
-                      className="inline-flex items-center gap-1 text-xs font-medium text-neutral-600 hover:text-neutral-900"
+                      className="inline-flex items-center gap-1 text-xs font-medium text-neutral-600 transition-colors hover:text-neutral-900"
                     >
                       {u.isActive ? (
                         <>

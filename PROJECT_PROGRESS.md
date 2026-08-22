@@ -110,6 +110,14 @@ All planned features are now implemented, including image upload. What remains i
 - Applied consistently: nav bar (icon + wordmark), browser tab favicon, and the landing page hero
 - Rendered and visually verified the mark (rasterized via `sharp`) before shipping it, rather than trusting the SVG path math blind
 
+### Post-Phase-5 — UI Polish (avatars, skeletons, motion)
+- New `Avatar` component: deterministic color per person from their name (no images stored), used everywhere a user is shown — nav bar, post/comment authors, member lists, pending requests, admin user table
+- New `Skeletons` component set: `SkeletonCommunityCard`, `SkeletonPostCard`, `SkeletonEventCard` replace plain "Loading..." text on the communities browse page, dashboard, and community feed/events tabs
+- `EventCard` redesigned with a calendar-style date badge (month/day stacked block) instead of a plain icon+text line
+- Added `fadeIn`/`scaleIn` keyframe animations (defined in `index.css`) for card entrances, the notification dropdown, and the mobile nav menu; added `transition-colors`/`transition-shadow`/hover-lift/`active:scale-95` across buttons and cards for tactile feedback
+- Richer empty states (icons + two-line copy instead of one flat sentence) on the dashboard and events tab
+- **Honesty note on verification**: there is no headless browser or real database available in this sandbox, so none of this was visually confirmed in an actual rendered page. What was verified: (1) the production build compiles with zero errors, and (2) every new Tailwind utility and the two custom `@keyframes` blocks are actually present and correctly formed in the compiled CSS output (checked by grepping `dist/assets/*.css` directly) — ruling out the failure mode where a typo'd arbitrary-value class (e.g. `animate-[fadeIn_0.2s_ease-out]`) silently produces no CSS at all. This is a lower bar than actually looking at it in a browser, and that visual check is still owed as part of the "run this for real" step already flagged in this file.
+
 ## Remaining Features (per original requirements doc)
 - Deployment (frontend → Vercel/Netlify, backend → Render/Railway, DB → MongoDB Atlas) — nothing is live yet; this requires hosting accounts only the project owner can create
 - Everything else from the original functional requirements is now implemented

@@ -46,7 +46,7 @@ export default function RegisterPage() {
 
   return (
     <div className="flex min-h-[calc(100vh-64px)] items-center justify-center px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="w-full max-w-md animate-[scaleIn_0.2s_ease-out] rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
         <h1 className="text-xl font-semibold text-neutral-900">Join your community</h1>
         <p className="mt-1 text-sm text-neutral-500">
           Tell us where you're from so we can connect you to your hometown.

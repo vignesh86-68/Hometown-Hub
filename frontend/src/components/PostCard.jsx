@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Heart, MessageCircle, Pin, Trash2 } from 'lucide-react';
 import { toggleLike, addComment, togglePin, deletePost } from '../api/posts';
 import { useAuth } from '../context/AuthContext';
+import Avatar from './Avatar';
 
 function timeAgo(dateString) {
   const seconds = Math.floor((Date.now() - new Date(dateString)) / 1000);
@@ -82,7 +83,7 @@ export default function PostCard({ post, canModerate, onChange, onDeleted }) {
   };
 
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-4">
+    <div className="rounded-2xl border border-neutral-200 bg-white p-4 transition-shadow hover:shadow-sm">
       {post.isPinned && (
         <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700">
           <Pin size={11} /> Pinned
@@ -95,9 +96,12 @@ export default function PostCard({ post, canModerate, onChange, onDeleted }) {
       )}
 
       <div className="flex items-center justify-between">
-        <div>
-          <p className="text-sm font-medium text-neutral-900">{post.author?.name || 'Unknown'}</p>
-          <p className="text-xs text-neutral-400">{timeAgo(post.createdAt)}</p>
+        <div className="flex items-center gap-2.5">
+          <Avatar name={post.author?.name} size="sm" />
+          <div>
+            <p className="text-sm font-medium text-neutral-900">{post.author?.name || 'Unknown'}</p>
+            <p className="text-xs text-neutral-400">{timeAgo(post.createdAt)}</p>
+          </div>
         </div>
         <div className="flex gap-1">
           {canModerate && (
@@ -105,7 +109,7 @@ export default function PostCard({ post, canModerate, onChange, onDeleted }) {
               onClick={handlePin}
               disabled={isBusy}
               title={post.isPinned ? 'Unpin' : 'Pin'}
-              className="rounded-lg p-1.5 text-neutral-400 hover:bg-neutral-100 hover:text-amber-600"
+              className="rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-amber-600"
             >
               <Pin size={16} />
             </button>
@@ -115,7 +119,7 @@ export default function PostCard({ post, canModerate, onChange, onDeleted }) {
               onClick={handleDelete}
               disabled={isBusy}
               title="Delete"
-              className="rounded-lg p-1.5 text-neutral-400 hover:bg-red-50 hover:text-red-600"
+              className="rounded-lg p-1.5 text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-600"
             >
               <Trash2 size={16} />
             </button>
@@ -147,14 +151,16 @@ export default function PostCard({ post, canModerate, onChange, onDeleted }) {
         <button
           onClick={handleLike}
           disabled={isBusy}
-          className={`flex items-center gap-1.5 text-sm ${isLiked ? 'text-red-600' : 'text-neutral-500'}`}
+          className={`flex items-center gap-1.5 text-sm transition-transform active:scale-95 ${
+            isLiked ? 'text-red-600' : 'text-neutral-500 hover:text-red-500'
+          }`}
         >
-          <Heart size={16} fill={isLiked ? 'currentColor' : 'none'} />
+          <Heart size={16} fill={isLiked ? 'currentColor' : 'none'} className="transition-transform" />
           {post.likes?.length || 0}
         </button>
         <button
           onClick={() => setShowComments((prev) => !prev)}
-          className="flex items-center gap-1.5 text-sm text-neutral-500"
+          className="flex items-center gap-1.5 text-sm text-neutral-500 transition-colors hover:text-brand-700"
         >
           <MessageCircle size={16} />
           {post.comments?.length || 0}
@@ -162,26 +168,29 @@ export default function PostCard({ post, canModerate, onChange, onDeleted }) {
       </div>
 
       {showComments && (
-        <div className="mt-3 border-t border-neutral-100 pt-3">
-          <ul className="flex flex-col gap-2">
+        <div className="mt-3 animate-[fadeIn_0.15s_ease-out] border-t border-neutral-100 pt-3">
+          <ul className="flex flex-col gap-2.5">
             {post.comments?.map((c) => (
-              <li key={c._id} className="text-sm">
-                <span className="font-medium text-neutral-800">{c.author?.name || 'Unknown'}:</span>{' '}
-                <span className="text-neutral-600">{c.text}</span>
+              <li key={c._id} className="flex items-start gap-2">
+                <Avatar name={c.author?.name} size="xs" />
+                <p className="text-sm">
+                  <span className="font-medium text-neutral-800">{c.author?.name || 'Unknown'}</span>{' '}
+                  <span className="text-neutral-600">{c.text}</span>
+                </p>
               </li>
             ))}
           </ul>
-          <form onSubmit={handleComment} className="mt-2 flex gap-2">
+          <form onSubmit={handleComment} className="mt-3 flex gap-2">
             <input
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Add a comment..."
-              className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm outline-none focus:border-brand-400 focus:ring-2 focus:ring-brand-400"
+              className="flex-1 rounded-lg border border-neutral-300 px-3 py-1.5 text-sm outline-none transition-colors focus:border-brand-400 focus:ring-2 focus:ring-brand-400"
             />
             <button
               type="submit"
               disabled={isBusy || !commentText.trim()}
-              className="rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-700 hover:bg-neutral-200 disabled:opacity-60"
+              className="rounded-lg bg-neutral-100 px-3 py-1.5 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-200 disabled:opacity-60"
             >
               Send
             </button>

@@ -85,7 +85,7 @@ export default function NotificationBell() {
     <div className="relative" ref={panelRef}>
       <button
         onClick={handleOpen}
-        className="relative rounded-lg p-2 text-neutral-500 hover:bg-neutral-100"
+        className="relative rounded-lg p-2 text-neutral-500 transition-colors hover:bg-neutral-100"
         aria-label="Notifications"
       >
         <Bell size={20} />
@@ -97,7 +97,7 @@ export default function NotificationBell() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 z-50 mt-2 w-80 rounded-xl border border-neutral-200 bg-white shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-80 origin-top-right animate-[scaleIn_0.12s_ease-out] rounded-xl border border-neutral-200 bg-white shadow-lg">
           <div className="flex items-center justify-between border-b border-neutral-100 px-4 py-3">
             <span className="text-sm font-semibold text-neutral-900">Notifications</span>
             {unreadCount > 0 && (
@@ -117,7 +117,7 @@ export default function NotificationBell() {
                 <button
                   key={n._id}
                   onClick={() => handleItemClick(n)}
-                  className={`block w-full border-b border-neutral-50 px-4 py-3 text-left text-sm last:border-b-0 hover:bg-neutral-50 ${
+                  className={`block w-full border-b border-neutral-50 px-4 py-3 text-left text-sm transition-colors last:border-b-0 hover:bg-neutral-50 ${
                     n.isRead ? 'text-neutral-500' : 'font-medium text-neutral-800'
                   }`}
                 >
