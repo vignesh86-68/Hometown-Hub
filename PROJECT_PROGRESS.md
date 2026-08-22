@@ -133,7 +133,7 @@ All planned features are now implemented, including image upload. What remains i
 - Frontend: production build verified clean after every phase (5 clean builds total, zero errors). No manual browser click-through has been done against a live backend.
 
 ## Deployment Status
-Not started. No GitHub repo initialized, nothing hosted anywhere.
+Not deployed. A local git repository has been initialized and everything committed (80 files, one commit) — no remote has been added and nothing has been pushed anywhere. To publish: `git remote add origin <your-repo-url>` then `git push -u origin main` (or `master`, depending on your default branch name).
 
 ## Next Exact Steps (in order)
 1. **Get this running locally first, before anything else.** Create a free MongoDB Atlas cluster, put the connection string in `backend/.env` as `MONGO_URI`, generate a random string for `JWT_SECRET`, then run both `npm run dev` commands (backend and frontend) and manually click through: register → login → create a community → promote yourself with `node src/scripts/makeAdmin.js <your-email>` → approve your own community from `/admin` → post → like → comment → pin → create an event → RSVP → check the notification bell.
